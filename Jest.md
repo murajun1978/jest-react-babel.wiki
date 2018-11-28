@@ -106,3 +106,50 @@ Snapshots:   0 total
 Time:        0.597s, estimated 1s
 Ran all test suites.
 ```
+
+## Mock window
+
+```
+# jest-setup.js
++global.window.URL = {
++  createObjectURL: function(file) {
++    return file.preview;
++  }
++};
+```
+
+```diff
+# jest.config.js
+module.exports = {
+  testEnvironment: 'jsdom',
++  setupTestFrameworkScriptFile: '<rootDir>/jest-setup.js',
+}
+```
+
+```diff
+# sample.test.js
+...
+
++test('URL.createObjectURL', () => {
++  const file = { preview: 'preview' }
++  expect(URL.createObjectURL(file)).toEqual('preview')
++})
+```
+
+```
+$ npm t
+
+> jest-react-babel@1.0.0 test /home/murajun1978/dev/js-test/jest-react-babel
+> jest
+
+ PASS  src/__tests__/sample.test.js
+  ✓ test util (2ms)
+  ✓ use jsdom in this test file (1ms)
+  ✓ URL.createObjectURL (1ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.802s, estimated 1s
+Ran all test suites.
+```
