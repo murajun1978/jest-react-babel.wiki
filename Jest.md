@@ -76,7 +76,7 @@ test('test util', () => {
 ### testEnvironment
 - jsdom is default 
 
-```
+```diff
 # sample.test.js
 import { testUtil } from '../utils'
 
@@ -84,10 +84,10 @@ test('test util', () => {
   expect(testUtil()).toEqual('test util')
 })
 
-test('use jsdom in this test file', () => {
-  const element = document.createElement('div');
-  expect(element).not.toBeNull();
-});
++test('use jsdom in this test file', () => {
++  const element = document.createElement('div');
++  expect(element).not.toBeNull();
++});
 ```
 
 ```
@@ -109,7 +109,7 @@ Ran all test suites.
 
 ## Mock window
 
-```
+```diff
 # jest-setup.js
 +global.window.URL = {
 +  createObjectURL: function(file) {
