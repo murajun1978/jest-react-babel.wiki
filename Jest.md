@@ -131,8 +131,8 @@ module.exports = {
 ...
 
 +test('URL.createObjectURL', () => {
-+  const file = { preview: 'preview' }
-+  expect(URL.createObjectURL(file)).toEqual('preview')
++  const file = { preview: 'blob:http://example.com' }
++  expect(URL.createObjectURL(file)).toEqual(file.preview)
 +})
 ```
 
